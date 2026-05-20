@@ -1,0 +1,175 @@
+.attack-page {
+  overflow: auto;
+}
+
+.attack-layout {
+  display: grid;
+  grid-template-rows: auto minmax(320px, 1fr) minmax(280px, 1fr);
+  gap: 12px;
+  min-height: 100%;
+}
+
+.attack-controls {
+  padding: 14px;
+}
+
+.attack-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-height: 0;
+}
+
+.attack-chart-slot {
+  min-height: 0;
+}
+
+.attack-insights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-height: 0;
+}
+
+.attack-insight-card {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.attack-insight-list,
+.attack-timeline-list {
+  min-height: 0;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.attack-insight-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.attack-insight-item strong {
+  color: #eff8ff;
+  font-size: 0.9rem;
+}
+
+.attack-timeline-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.attack-title {
+  margin: 0;
+  color: #ecf7ff;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.attack-meta {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  word-break: break-all;
+}
+
+.attack-tag-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.attack-tag-wrap small {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.attack-tag {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.attack-tag.high {
+  color: #ffd6dd;
+  background: rgba(255, 95, 122, 0.18);
+  border-color: rgba(255, 95, 122, 0.56);
+}
+
+.attack-tag.medium {
+  color: #ffe8bf;
+  background: rgba(255, 191, 71, 0.2);
+  border-color: rgba(255, 191, 71, 0.55);
+}
+
+.attack-tag.low,
+.attack-tag.unknown,
+.attack-tag.normal {
+  color: #d4f2ff;
+  background: rgba(36, 219, 226, 0.18);
+  border-color: rgba(36, 219, 226, 0.52);
+}
+
+@media (max-width: 1260px) {
+  .attack-layout {
+    grid-template-rows: auto;
+    min-height: auto;
+  }
+
+  .attack-charts,
+  .attack-insights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Incident Timeline embedded section */
+.attack-incidents {
+  margin-top: 16px;
+}
+.inc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.inc-embed-card {
+  background: rgba(9,24,42,0.82);
+  border: 1px solid rgba(88,136,188,0.35);
+  border-radius: 8px;
+  padding: 12px 14px;
+  transition: transform 0.15s;
+}
+.inc-embed-card:hover { transform: translateY(-1px); }
+
+/* ── Export buttons (self-contained so no dashboard.css dependency) ── */
+.export-btn {
+  background: rgba(0, 245, 212, 0.12);
+  border: 1px solid rgba(0, 245, 212, 0.5);
+  color: var(--accent, #00f5d4);
+  padding: 5px 14px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, filter 0.2s;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+}
+.export-btn:hover:not(:disabled) { background: rgba(0, 245, 212, 0.25); }
+.export-btn.pdf {
+  background: rgba(255, 69, 96, 0.12);
+  border-color: rgba(255, 69, 96, 0.5);
+  color: var(--danger, #ff4560);
+}
+.export-btn.pdf:hover:not(:disabled) { background: rgba(255, 69, 96, 0.25); }
+.export-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
